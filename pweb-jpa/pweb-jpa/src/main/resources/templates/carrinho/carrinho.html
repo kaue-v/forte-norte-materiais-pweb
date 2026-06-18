@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::head},~{::main})}">
+<head th:replace="~{fragments/head :: head('Carrinho de Compras', ~{})}">
+</head>
+<body>
+<main class="container py-4">
+
+    <!-- Título Principal -->
+    <div class="d-flex align-items-center gap-2 mb-4">
+        <i class="bi bi-cart-check-fill fs-3" style="color: var(--forte-norte-laranja);"></i>
+        <h2 class="mb-0 fw-bold text-dark">Meu Carrinho de Materiais</h2>
+    </div>
+
+    <!-- Cenário 1: Carrinho Vazio -->
+    <div th:if="${carrinho == null or carrinho.itens.isEmpty()}" class="card border-0 shadow-sm p-5 text-center bg-white rounded-3">
+        <div class="py-4">
+            <i class="bi bi-cart-x text-muted" style="font-size: 4rem;"></i>
+            <h4 class="mt-3 fw-bold text-secondary">Sua lista de materiais está vazia</h4>
+            <p class="text-muted">Navegue pelo nosso catálogo e adicione os produtos necessários para a sua obra.</p>
+            <a th:href="@{/produto/listProduto}" class="btn btn-success mt-2 px-4 py-2">
+                <i class="bi bi-search me-1"></i> Procurar Materiais
+            </a>
+        </div>
+    </div>
+
+    <!-- Cenário 2: Carrinho com Itens -->
+    <div th:if="${carrinho != null and !carrinho.itens.isEmpty()}" class="row g-4">
+
+        <!-- Coluna da Tabela de Itens (Esquerda) -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-3 bg-white rounded-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light text-secondary text-uppercase" style="font-size: 0.8rem; letter-spacing: 0.5px;">
+                        <tr>
+                            <th>Material</th>
+                            <th class="text-center">Unitário</th>
+                            <th class="text-center" style="width: 140px;">Quantidade</th>
+                            <th class="text-end">Subtotal</th>
+                            <th class="text-center">Remover</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="item : ${carrinho.itens}">
+                            <!-- Descrição do Produto -->
+                            <td>
+                                <div class="fw-bold text-dark" th:text="${item.produto.descricao}"></div>
+                                <small class="text-muted">Cód: <span th:text="${item.produto.id}"></span></small>
+                            </td>
+
+                            <!-- Valor Unitário -->
+                            <td class="text-center text-muted"
+                                th:text="'R$ ' + ${#numbers.formatDecimal(item.produto.valor, 1, 2, 'POINT')}">
+                            </td>
+
+                            <!-- Controles de Quantidade -->
+                            <td class="text-center">
+                                <div class="input-group input-group-sm shadow-sm rounded">
+                                    <form th:action="@{/carrinho/decrementar}" method="post" class="d-inline m-0">
+                                        <input type="hidden" name="produtoId" th:value="${item.produto.id}"/>
+                                        <button type="submit" class="btn btn-outline-secondary border-0 px-2" style="border-radius: 4px 0 0 4px;">−</button>
+                                    </form>
+
+                                    <span class="form-control text-center bg-light border-0 fw-bold"
+                                          style="font-size: 0.9rem; min-width: 40px;"
+                                          th:text="${item.quantidade}">
+                                        </span>
+
+                                    <form th:action="@{/carrinho/incrementar}" method="post" class="d-inline m-0">
+                                        <input type="hidden" name="produtoId" th:value="${item.produto.id}"/>
+                                        <button type="submit" class="btn btn-outline-secondary border-0 px-2" style="border-radius: 0 4px 4px 0;">+</button>
+                                    </form>
+                                </div>
+                            </td>
+
+                            <!-- Total do Item -->
+                            <td class="text-end fw-bold text-dark"
+                                th:text="'R$ ' + ${#numbers.formatDecimal(item.total(), 1, 2, 'POINT')}">
+                            </td>
+
+                            <!-- Ação de Remover -->
+                            <td class="text-center">
+                                <a th:href="@{'/carrinho/remover/' + ${item.produto.id}}"
+                                   class="btn btn-link link-danger p-1"
+                                   onclick="return confirm('Deseja retirar este material da lista?')"
+                                   title="Remover item">
+                                    <i class="bi bi-trash3-fill fs-5"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Botão Voltar Interno -->
+                <div class="card-footer bg-white border-0 pt-3 px-0">
+                    <a th:href="@{/produto/listProduto}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left"></i> Continuar Adicionando Materiais
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coluna de Fechamento do Pedido / Resumo (Direita) -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm bg-white rounded-3 overflow-hidden">
+                <div class="p-3 text-white" style="background-color: var(--forte-norte-dark); border-bottom: 3px solid var(--forte-norte-laranja);">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-file-earmark-text me-2"></i>Resumo do Pedido</h5>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted">Itens Selecionados:</span>
+                        <span class="fw-bold text-dark" th:text="${carrinho.qtdItens()}">0</span>
+                    </div>
+
+                    <hr class="text-muted opacity-25">
+
+                    <div class="mb-4">
+                        <span class="text-muted small d-block">Total Geral</span>
+                        <h2 class="fw-extrabold text-success text-end my-2"
+                            th:text="'R$ ' + ${#numbers.formatDecimal(carrinho.total(), 1, 2, 'POINT')}">
+                            R$ 0.00
+                        </h2>
+                    </div>
+
+                    <!-- Formulário de Finalização -->
+                    <form th:action="@{/carrinho/finalizar}" method="post">
+
+                        <!-- Bloco Condicional para o ADMIN vincular ao Cliente -->
+                        <div sec:authorize="hasRole('ADMIN')" class="mb-4 p-3 bg-light rounded-3 border">
+                            <label class="form-label fw-bold text-dark mb-2">
+                                <i class="bi bi-person-bounding-box text-muted me-1"></i> Vincular a um Cliente:
+                            </label>
+                            <select name="clienteId" class="form-select shadow-sm" required>
+                                <option value="">Selecione o comprador...</option>
+                                <option th:each="pessoa : ${pessoas}"
+                                        th:value="${pessoa.id}"
+                                        th:text="${pessoa.nome}">
+                                </option>
+                            </select>
+                            <small class="form-text text-muted d-block mt-1">Obrigatório para vendas internas no balcão.</small>
+                        </div>
+
+                        <!-- Botão de Ação Principal Em destaque -->
+                        <button type="submit" class="btn btn-success w-100 py-3 fw-bold shadow d-flex align-items-center justify-content-center gap-2" style="font-size: 1.1rem;">
+                            <i class="bi bi-shield-check fs-5"></i> Confirmar e Fechar Pedido
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>

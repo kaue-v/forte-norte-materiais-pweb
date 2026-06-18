@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::head},~{::main})}">
+<head th:replace="~{fragments/head :: head('Cadastro de Pessoa Jurídica', ~{})}">
+</head>
+<body>
+<main class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm rounded-3 bg-white overflow-hidden">
+
+                <div class="p-4 text-white d-flex align-items-center gap-3" style="background-color: var(--forte-norte-dark); border-bottom: 4px solid var(--forte-norte-laranja);">
+                    <i class="bi bi-building-fill-add fs-3 text-warning" style="color: var(--forte-norte-laranja) !important;"></i>
+                    <div>
+                        <h4 class="mb-0 fw-bold">Cadastro de Pessoa Jurídica</h4>
+                        <small class="text-muted-light opacity-75">Registre construtoras, empreiteiras e clientes corporativos</small>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <form th:action="@{/pessoa/savePessoaJuridica}" th:object="${pessoaJuridica}" method="post" novalidate class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark"><i class="bi bi-shop me-1 text-muted"></i> Nome Fantasia</label>
+                            <input type="text" th:field="*{nome}"
+                                   class="form-control"
+                                   th:errorclass="is-invalid"
+                                   placeholder="Ex: Construtora Norte Forte LTDA"/>
+                            <div th:if="${#fields.hasErrors('nome')}"
+                                 th:errors="*{nome}"
+                                 class="invalid-feedback">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark"><i class="bi bi-file-earmark-text me-1 text-muted"></i> Razão Social</label>
+                            <input type="text" th:field="*{razaoSocial}"
+                                   class="form-control"
+                                   th:errorclass="is-invalid"
+                                   placeholder="Razão social jurídica completa"/>
+                            <div th:if="${#fields.hasErrors('razaoSocial')}"
+                                 th:errors="*{razaoSocial}"
+                                 class="invalid-feedback">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark"><i class="bi bi-buildings me-1 text-muted"></i> CNPJ</label>
+                            <input type="text" th:field="*{cnpj}"
+                                   class="form-control"
+                                   th:errorclass="is-invalid"
+                                   placeholder="00.000.000/0001-00"/>
+                            <div th:if="${#fields.hasErrors('cnpj')}"
+                                 th:errors="*{cnpj}"
+                                 class="invalid-feedback">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark"><i class="bi bi-telephone me-1 text-muted"></i> Telefone Comercial</label>
+                            <input type="text" th:field="*{telefone}"
+                                   class="form-control"
+                                   th:errorclass="is-invalid"
+                                   placeholder="(00) 0000-0000"/>
+                            <div th:if="${#fields.hasErrors('telefone')}"
+                                 th:errors="*{telefone}"
+                                 class="invalid-feedback">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold text-dark"><i class="bi bi-envelope me-1 text-muted"></i> E-mail de Compras / Faturamento</label>
+                            <input type="email" th:field="*{email}"
+                                   class="form-control"
+                                   th:errorclass="is-invalid"
+                                   placeholder="compras@empresa.com.br"/>
+                            <div th:if="${#fields.hasErrors('email')}"
+                                 th:errors="*{email}"
+                                 class="invalid-feedback">
+                            </div>
+                        </div>
+
+                        <div class="col-12"><hr class="text-muted my-3 opacity-25"></div>
+
+                        <div class="col-12 d-flex justify-content-end gap-2">
+                            <a th:href="@{/pessoa/listPessoa}" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-x-circle me-1"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-success px-5 fw-bold shadow-sm">
+                                <i class="bi bi-hdd-fill me-1"></i> Salvar Empresa
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

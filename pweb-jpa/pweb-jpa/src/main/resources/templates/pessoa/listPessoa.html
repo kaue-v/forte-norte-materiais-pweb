@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::head},~{::main})}">
+<head th:replace="~{fragments/head :: head('Lista de Clientes', ~{})}">
+</head>
+<body>
+<main class="container py-4">
+
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-people-fill fs-3" style="color: var(--forte-norte-laranja);"></i>
+            <h2 class="mb-0 fw-bold text-dark">Gerenciamento de Clientes</h2>
+        </div>
+
+        <div class="dropdown">
+            <button class="btn btn-success dropdown-toggle fw-bold shadow-sm d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+                <i class="bi bi-person-plus-fill"></i> Novo Cliente
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+                <li><a class="dropdown-item" th:href="@{/pessoa/formPessoaFisica}"><i class="bi bi-person-fill text-muted me-2"></i>Pessoa Física (CPF)</a></li>
+                <li><a class="dropdown-item" th:href="@{/pessoa/formPessoaJuridica}"><i class="bi bi-building-fill text-muted me-2"></i>Pessoa Jurídica (CNPJ)</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 bg-white p-4">
+
+        <div class="mb-4 bg-light p-3 rounded-3 border">
+            <form th:action="@{/pessoa/filtroNome}" method="get" class="row g-2 align-items-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <div class="input-group shadow-sm">
+                        <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
+                        <input type="text" name="nome" class="form-control" placeholder="Buscar cliente por nome ou razão social..."/>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-2">
+                    <button type="submit" class="btn btn-outline-dark w-100 fw-medium shadow-sm">
+                        <i class="bi bi-funnel-fill me-1"></i> Filtrar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div th:if="${pessoas == null or pessoas.isEmpty()}" class="text-center py-5 text-muted">
+            <i class="bi bi-users-x fs-1 d-block mb-2"></i>
+            <p class="mb-0">Nenhum cliente cadastrado ou encontrado com os critérios digitados.</p>
+        </div>
+
+        <div th:if="${pessoas != null and !pessoas.isEmpty()}" class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark" style="background-color: var(--forte-norte-dark);">
+                <tr>
+                    <th style="width: 100px;">ID</th>
+                    <th>Nome / Razão Social</th>
+                    <th class="text-center" style="width: 150px;">Tipo de Perfil</th>
+                    <th class="text-end" style="width: 220px;">Painel de Controle</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="pessoa : ${pessoas}">
+                    <td class="fw-bold text-muted" th:text="'#' + ${pessoa.id}"></td>
+
+                    <td class="fw-semibold text-dark" th:text="${pessoa.nome}"></td>
+
+                    <td class="text-center">
+                            <span th:if="${pessoa.tipo == 'FÍSICA' or pessoa.tipo == 'FISICA'}" class="badge bg-info bg-opacity-10 text-info px-3 py-2 border border-info border-opacity-25 rounded-pill">
+                                <i class="bi bi-person me-1"></i> Física
+                            </span>
+                        <span th:if="${pessoa.tipo == 'JURÍDICA' or pessoa.tipo == 'JURIDICA'}" class="badge bg-dark bg-opacity-10 text-dark px-3 py-2 border border-dark border-opacity-25 rounded-pill">
+                                <i class="bi bi-buildings me-1"></i> Jurídica
+                            </span>
+                        <span th:if="${pessoa.tipo != 'FÍSICA' and pessoa.tipo != 'FISICA' and pessoa.tipo != 'JURÍDICA' and pessoa.tipo != 'JURIDICA'}" class="badge bg-secondary px-3 py-2 rounded-pill" th:text="${pessoa.tipo}">
+                            </span>
+                    </td>
+
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-2">
+                            <a th:href="@{'/pessoa/' + ${pessoa.id}}" class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1">
+                                <i class="bi bi-clock-history"></i> Compras
+                            </a>
+                            <a th:href="@{'/pessoa/delete/' + ${pessoa.id}}"
+                               class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1"
+                               onclick="return confirm('Deseja realmente excluir este cliente do sistema da Forte Norte?')">
+                                <i class="bi bi-trash3"></i> Excluir
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>

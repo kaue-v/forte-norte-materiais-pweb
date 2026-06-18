@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::head},~{::main})}">
+<head th:replace="~{fragments/head :: head('Cadastro de Pessoa Física', ~{})}">
+</head>
+<body>
+<main class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm rounded-3 bg-white overflow-hidden">
+
+                <div class="p-4 text-white d-flex align-items-center gap-3" style="background-color: var(--forte-norte-dark); border-bottom: 4px solid var(--forte-norte-laranja);">
+                    <i class="bi bi-person-plus-fill fs-3 text-warning" style="color: var(--forte-norte-laranja) !important;"></i>
+                    <div>
+                        <h4 class="mb-0 fw-bold">Cadastro de Pessoa Física</h4>
+                        <small class="text-muted-light opacity-75">Insira os dados do cliente para vendas e emissão de notas</small>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <form th:action="@{/pessoa/savePessoaFisica}" th:object="${pessoaFisica}" method="post" novalidate class="row g-3">
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold text-dark"><i class="bi bi-person me-1 text-muted"></i> Nome Completo</label>
+                            <input type="text" th:field="*{nome}"
+                                   class="form-control"
+                                   th:errorclass="is-invalid"
+                                   placeholder="Ex: João Silva de Souza"/>
+                            <div th:if="${#fields.hasErrors('nome')}"
+                                 th:errors="*{nome}"
+                                 class="invalid-feedback">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark"><i class="bi bi-card-text me-1 text-muted"></i> CPF</label>
+                            <input type="text" th:field="*{cpf}"
+                                   class="form-control"
+                                   th:errorclass="is-invalid"
+                                   placeholder="000.000.000-00"/>
+                            <div th:if="${#fields.hasErrors('cpf')}"
+                                 th:errors="*{cpf}"
+                                 class="invalid-feedback">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold text-dark"><i class="bi bi-telephone me-1 text-muted"></i> Telefone / WhatsApp</label>
+                            <input type="text" th:field="*{telefone}"
+                                   class="form-control"
+                                   th:errorclass="is-invalid"
+                                   placeholder="(00) 00000-0000"/>
+                            <div th:if="${#fields.hasErrors('telefone')}"
+                                 th:errors="*{telefone}"
+                                 class="invalid-feedback">
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold text-dark"><i class="bi bi-envelope me-1 text-muted"></i> E-mail</label>
+                            <input type="email" th:field="*{email}"
+                                   class="form-control"
+                                   th:errorclass="is-invalid"
+                                   placeholder="nome@email.com"/>
+                            <div th:if="${#fields.hasErrors('email')}"
+                                 th:errors="*{email}"
+                                 class="invalid-feedback">
+                            </div>
+                        </div>
+
+                        <div class="col-12"><hr class="text-muted my-3 opacity-25"></div>
+
+                        <div class="col-12 d-flex justify-content-end gap-2">
+                            <a th:href="@{/pessoa/listPessoa}" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-x-circle me-1"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-success px-5 fw-bold shadow-sm">
+                                <i class="bi bi-hdd-fill me-1"></i> Salvar Cliente
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

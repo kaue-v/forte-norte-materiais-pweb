@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::head},~{::main})}">
+<head th:replace="~{fragments/head :: head('Lista de Vendas', ~{})}">
+</head>
+<body>
+
+<main class="container py-4">
+
+    <div class="d-flex align-items-center gap-2 mb-4">
+        <i class="bi bi-currency-exchange fs-3" style="color: var(--forte-norte-laranja);"></i>
+        <h2 class="mb-0 fw-bold text-dark">Painel Geral de Vendas</h2>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 bg-white p-4 mb-4">
+        <h6 class="fw-bold text-secondary mb-3"><i class="bi bi-funnel me-1"></i> Filtrar e Localizar Pedidos</h6>
+
+        <div class="row g-3">
+            <div class="col-12 col-md-5 border-end border-md-2 pe-md-4">
+                <form th:action="@{/venda/filtro}" method="get" class="row g-2 align-items-center">
+                    <div class="col-12"><small class="text-muted fw-semibold">Buscar por Dia Específico:</small></div>
+                    <div class="col-8">
+                        <input type="date" name="data" class="form-control shadow-sm"/>
+                    </div>
+                    <div class="col-4">
+                        <button type="submit" class="btn btn-outline-dark w-100 shadow-sm">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-12 col-md-7 ps-md-4">
+                <form th:action="@{/venda/filtroPorClienteEData}" method="get" class="row g-2 align-items-center">
+                    <div class="col-12"><small class="text-muted fw-semibold">Buscar por Identificação do Cliente:</small></div>
+                    <div class="col-8 col-lg-9">
+                        <div class="input-group shadow-sm">
+                            <span class="input-group-text bg-white text-muted"><i class="bi bi-person"></i></span>
+                            <input type="text" name="nome" class="form-control" placeholder="Nome ou Razão Social do cliente..."/>
+                        </div>
+                    </div>
+                    <div class="col-4 col-lg-3">
+                        <button type="submit" class="btn btn-success w-100 fw-medium shadow-sm">
+                            <i class="bi bi-filter-list me-1"></i> Filtrar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 bg-white p-4">
+
+        <div th:if="${vendas == null or vendas.isEmpty()}" class="text-center py-5 text-muted">
+            <i class="bi bi-graph-down-arrow fs-1 d-block mb-2 text-secondary"></i>
+            <p class="mb-0">Nenhum faturamento ou registro de venda localizado para os parâmetros informados.</p>
+        </div>
+
+        <div th:if="${vendas != null and !vendas.isEmpty()}" class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark" style="background-color: var(--forte-norte-dark);">
+                <tr>
+                    <th style="width: 100px;">ID</th>
+                    <th>Cliente / Comprador</th>
+                    <th style="width: 200px;">Data de Emissão</th>
+                    <th class="text-end" style="width: 180px;">Valor Total</th>
+                    <th class="text-center" style="width: 150px;">Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="venda : ${vendas}">
+                    <td class="fw-bold text-muted" th:text="'#' + ${venda.id}"></td>
+
+                    <td class="fw-semibold text-dark">
+                        <i class="bi bi-person-circle text-muted me-1"></i>
+                        <span th:text="${venda.cliente != null ? venda.cliente.nome : 'Consumidor Final'}"></span>
+                    </td>
+
+                    <td th:text="${#temporals.format(venda.data, 'dd/MM/yyyy HH:mm')}"></td>
+
+                    <td class="text-end fw-bold text-success"
+                        th:text="'R$ ' + ${#numbers.formatDecimal(venda.total(), 1, 2, 'POINT')}">
+                    </td>
+
+                    <td class="text-center">
+                        <a th:href="@{'/venda/' + ${venda.id}}" class="btn btn-sm btn-outline-primary px-3">
+                            <i class="bi bi-file-earmark-text-fill me-1"></i> Ver Nota
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>

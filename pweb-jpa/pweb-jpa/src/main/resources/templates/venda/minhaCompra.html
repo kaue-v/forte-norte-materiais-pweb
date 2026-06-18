@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::head},~{::main})}">
+<head th:replace="~{fragments/head :: head('Compra Finalizada', ~{})}">
+</head>
+<body>
+<main class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <div class="alert alert-success border-0 shadow-sm d-flex align-items-center gap-3 p-4 mb-4 rounded-3" role="alert">
+                <i class="bi bi-check-circle-fill fs-1 text-success"></i>
+                <div>
+                    <h4 class="alert-heading mb-1 fw-bold">Venda Faturada com Sucesso!</h4>
+                    <p class="mb-0 text-secondary">O pedido foi registrado no sistema e os materiais já estão liberados para a expedição e carregamento.</p>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-3 bg-white overflow-hidden">
+
+                <div class="p-4 bg-light border-bottom d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div class="d-flex align-items-center gap-2 text-dark">
+                        <i class="bi bi-receipt-cutoff fs-4 text-muted"></i>
+                        <h5 class="mb-0 fw-bold">Resumo do Pedido <span class="text-muted" th:text="'#' + ${venda.id}"></span></h5>
+                    </div>
+                    <span class="text-muted small fw-semibold">
+                        <i class="bi bi-clock me-1"></i>
+                        <span th:text="${#temporals.format(venda.data, 'dd/MM/yyyy HH:mm')}">00/00/0000 00:00</span>
+                    </span>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light border-bottom">
+                            <tr>
+                                <th>Material / Descrição</th>
+                                <th class="text-center" style="width: 120px;">Qtd.</th>
+                                <th class="text-end" style="width: 160px;">Valor Unitário</th>
+                                <th class="text-end" style="width: 160px;">Total do Item</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="item : ${venda.itens}">
+                                <td class="fw-semibold text-dark text-capitalize" th:text="${item.produto.descricao}"></td>
+
+                                <td class="text-center fw-bold text-muted" th:text="${item.quantidade} + ' un.'"></td>
+
+                                <td class="text-end text-muted"
+                                    th:text="'R$ ' + ${#numbers.formatDecimal(item.produto.valor, 1, 2, 'POINT')}">
+                                </td>
+
+                                <td class="text-end fw-bold text-dark"
+                                    th:text="'R$ ' + ${#numbers.formatDecimal(item.total(), 1, 2, 'POINT')}">
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <hr class="text-muted my-4 opacity-25">
+
+                    <div class="row justify-content-end">
+                        <div class="col-md-5">
+                            <div class="p-3 bg-light rounded-3 border d-flex align-items-center justify-content-between">
+                                <span class="fw-bold text-uppercase text-secondary small">Total Geral:</span>
+                                <span class="fs-4 fw-extrabold text-success"
+                                      th:text="'R$ ' + ${#numbers.formatDecimal(venda.total(), 1, 2, 'POINT')}">
+                                    R$ 0,00
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-white border-top-0 p-4 pt-0">
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                        <span class="text-muted small"><i class="bi bi-info-circle me-1"></i> Imprima esta tela caso o cliente precise do canhoto de retirada.</span>
+                        <a th:href="@{/produto/listProduto}" class="btn btn-success fw-bold shadow-sm px-4">
+                            <i class="bi bi-cart-plus-fill me-1"></i> Nova Venda / Continuar
+                        </a>
+                    </div>
+                </div>
+
+            </div> </div>
+    </div>
+
+</main>
+</body>
+</html>
