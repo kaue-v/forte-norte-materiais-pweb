@@ -40,6 +40,17 @@ public class VendaRepository {
         return query.setParameter("nome", "%" + nome + "%").getResultList();
     }
 
+    //filtra exclusivamente pelo login do usuário
+    public List<Venda> vendaPorUsuarioLogado(String login){
+        String jpql = "SELECT v FROM Venda v, Usuario u " +
+                "WHERE v.cliente = u.pessoa " +
+                "AND u.login = :login " +
+                "ORDER BY v.data DESC";
+
+        Query query = em.createQuery(jpql);
+        return query.setParameter("login", login).getResultList();
+    }
+
     //salvar venda
     public void salvar(Venda venda){
         if (venda.getId() == null){

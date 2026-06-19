@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::head},~{::main})}">
+<head th:replace="~{fragments/head :: head('Meus Endereços - Forte Norte', ~{})}">
+</head>
+<body>
+
+<main class="container py-5">
+    <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="bg-primary bg-opacity-10 p-3 rounded-circle d-flex align-items-center justify-content-center">
+                <i class="bi bi-geo-alt fs-2 text-primary"></i>
+            </div>
+            <div>
+                <h2 class="mb-0 fw-bold text-dark">Meus Endereços</h2>
+                <p class="text-muted mb-0">Gerencie seus endereços de entrega.</p>
+            </div>
+        </div>
+        <a th:href="@{/endereco/form}" class="btn btn-success fw-semibold rounded-pill px-4">
+            <i class="bi bi-plus-circle me-2"></i> Novo Endereço
+        </a>
+    </div>
+
+    <div th:if="${enderecos == null or enderecos.isEmpty()}" class="card border-0 shadow-sm rounded-4 text-center py-5">
+        <i class="bi bi-geo text-secondary opacity-50 d-block mb-3" style="font-size: 4rem;"></i>
+        <h4 class="fw-bold text-dark">Nenhum endereço cadastrado</h4>
+        <p class="text-muted mb-4">Cadastre um endereço para agilizar suas próximas compras.</p>
+        <div>
+            <a th:href="@{/endereco/form}" class="btn btn-success px-4 py-2 fw-semibold rounded-pill shadow-sm">
+                <i class="bi bi-plus-circle me-2"></i> Cadastrar Endereço
+            </a>
+        </div>
+    </div>
+
+    <div th:if="${enderecos != null and !enderecos.isEmpty()}" class="row g-3">
+        <div class="col-md-6" th:each="endereco : ${enderecos}">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="fw-bold text-dark mb-0">
+                            <i class="bi bi-house-door text-success me-2"></i>
+                            <span th:text="${endereco.rua} + ', ' + ${endereco.numero}"></span>
+                        </h5>
+                        <a th:href="@{'/endereco/delete/' + ${endereco.id}}"
+                           class="btn btn-sm btn-outline-danger rounded-circle"
+                           onclick="return confirm('Remover este endereço?')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                    <p class="text-muted mb-1" th:if="${endereco.complemento != null and !endereco.complemento.isEmpty()}"
+                       th:text="${endereco.complemento}"></p>
+                    <p class="text-muted mb-1" th:text="${endereco.bairro} + ' - ' + ${endereco.cidade} + '/' + ${endereco.estado}"></p>
+                    <p class="text-muted mb-0">
+                        <i class="bi bi-mailbox me-1"></i>
+                        <span th:text="${endereco.cep}"></span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

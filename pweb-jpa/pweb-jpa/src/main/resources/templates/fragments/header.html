@@ -1,9 +1,7 @@
 <header th:fragment="header" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
-    <!-- 1. Trocado bg-success por bg-forte-norte para aplicar o fundo escuro com a linha laranja -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-forte-norte shadow-sm">
         <div class="container-fluid">
 
-            <!-- 2. Novo nome da loja e ícone temático de construção -->
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" th:href="@{/}">
                 <i class="bi bi-tools" style="color: var(--forte-norte-laranja); font-size: 1.3rem;"></i>
                 <span>Forte Norte <span style="color: var(--forte-norte-laranja);">Materiais</span></span>
@@ -21,7 +19,6 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-                    <!-- apenas ADMIN -->
                     <li class="nav-item" sec:authorize="hasAnyRole('ADMIN')">
                         <a class="nav-link" th:href="@{/venda/list}"><i class="bi bi-receipt me-1"></i> Lista de Vendas</a>
                     </li>
@@ -38,23 +35,36 @@
                         </ul>
                     </li>
 
-                    <!-- USER e ADMIN -->
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
                             <i class="bi bi-box-seam me-1"></i> Produtos
                         </a>
                         <ul class="dropdown-menu shadow">
                             <li><a class="dropdown-item" th:href="@{/produto/listProduto}">Lista de Produtos</a></li>
+
+                            <li sec:authorize="hasAnyRole('ADMIN')"><hr class="dropdown-divider"></li>
                             <li sec:authorize="hasAnyRole('ADMIN')">
-                            <li><hr class="dropdown-divider"></li>
-                            <a class="dropdown-item" th:href="@{/produto/formProduto}"><i class="bi bi-plus-circle me-1"></i> Cadastrar Produto</a>
+                                <a class="dropdown-item" th:href="@{/produto/formProduto}">
+                                    <i class="bi bi-plus-circle me-1"></i> Cadastrar Produto
+                                </a>
+                            </li>
+                        </ul>
                     </li>
-                </ul>
-                </li>
+
+                    <li class="nav-item" sec:authorize="hasRole('USER')">
+                        <a class="nav-link d-flex align-items-center gap-2" th:href="@{/venda/historico}">
+                            <i class="bi bi-clock-history"></i> Meus Pedidos
+                        </a>
+                    </li>
+
+                    <li class="nav-item" sec:authorize="hasRole('USER')">
+                        <a class="nav-link d-flex align-items-center gap-2" th:href="@{/endereco/list}">
+                            <i class="bi bi-geo-alt"></i> Meus Endereços
+                        </a>
+                    </li>
 
                 </ul>
 
-                <!-- Ícone do carrinho à direita com hover ajustado para laranja -->
                 <div class="d-flex align-items-center gap-2">
                     <a class="nav-link text-white position-relative p-2" th:href="@{/carrinho}" style="transition: color 0.2s;">
                         <i class="bi bi-cart3 fs-5"></i>
@@ -65,10 +75,8 @@
                     </a>
                 </div>
 
-                <!-- Espaçador visual discreto -->
                 <div class="vr mx-3 text-light opacity-25 d-none d-lg-block" style="height: 25px;"></div>
 
-                <!-- Nome do usuário e logout -->
                 <div class="d-flex align-items-center gap-3">
                     <span class="navbar-text text-white fw-medium">
                         <i class="bi bi-person-circle text-muted me-1"></i>

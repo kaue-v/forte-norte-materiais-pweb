@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::head},~{::main})}">
+<head th:replace="~{fragments/head :: head('Meu Histórico de Compras', ~{})}">
+</head>
+<body>
+
+<main class="container py-5">
+    <div class="d-flex align-items-center gap-3 mb-4 border-bottom pb-3">
+        <div class="bg-primary bg-opacity-10 p-3 rounded-circle d-flex align-items-center justify-content-center">
+            <i class="bi bi-bag-check fs-2 text-primary"></i>
+        </div>
+        <div>
+            <h2 class="mb-0 fw-bold text-dark">Meu Histórico de Compras</h2>
+            <p class="text-muted mb-0">Acompanhe todos os pedidos realizados na sua conta.</p>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+
+        <div th:if="${vendas == null or vendas.isEmpty()}" class="text-center py-5">
+            <i class="bi bi-cart-x text-secondary opacity-50 d-block mb-3" style="font-size: 4rem;"></i>
+            <h4 class="fw-bold text-dark">Nenhuma compra encontrada</h4>
+            <p class="text-muted mb-4">Você ainda não realizou nenhum pedido em nossa loja.</p>
+            <a th:href="@{/produto/listProduto}" class="btn btn-primary px-4 py-2 fw-semibold rounded-pill shadow-sm">
+                <i class="bi bi-shop me-2"></i> Ir para a Vitrine
+            </a>
+        </div>
+
+        <div th:if="${vendas != null and !vendas.isEmpty()}" class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-secondary">
+                <tr>
+                    <th class="ps-4 py-3" style="width: 120px;">Nº Pedido</th>
+                    <th class="py-3">Data e Hora</th>
+                    <th class="py-3 text-end">Valor Total</th>
+                    <th class="py-3 text-center" style="width: 180px;">Ação</th>
+                </tr>
+                </thead>
+                <tbody class="border-top-0">
+                <tr th:each="venda : ${vendas}">
+                    <td class="ps-4">
+                            <span class="badge bg-secondary bg-opacity-10 text-secondary border px-2 py-1"
+                                  th:text="'#' + ${venda.id}"></span>
+                    </td>
+
+                    <td>
+                        <div class="fw-medium text-dark" th:text="${#temporals.format(venda.data, 'dd/MM/yyyy')}"></div>
+                        <small class="text-muted" th:text="${#temporals.format(venda.data, 'HH:mm')}"></small>
+                    </td>
+
+                    <td class="text-end fw-bold text-success"
+                        th:text="'R$ ' + ${#numbers.formatDecimal(venda.total(), 1, 2, 'POINT')}">
+                    </td>
+
+                    <td class="text-center pe-4">
+                        <a th:href="@{'/venda/minhaCompra/' + ${venda.id}}" class="btn btn-sm btn-outline-primary rounded-pill px-3 transition-all">
+                            Detalhes <i class="bi bi-arrow-right-short ms-1"></i>
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

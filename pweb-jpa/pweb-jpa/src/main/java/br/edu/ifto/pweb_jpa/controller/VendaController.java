@@ -3,6 +3,7 @@ package br.edu.ifto.pweb_jpa.controller;
 import br.edu.ifto.pweb_jpa.model.repository.VendaRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -53,5 +54,16 @@ public class VendaController {
     public String minhaCompra(@PathVariable Long id, Model model){
         model.addAttribute("venda", repository.venda(id));
         return "venda/minhaCompra";
+    }
+
+    //cliente ver o própio histórico
+    @GetMapping("/historico")
+    public String meuHistorico(Authentication authentication, Model model){
+
+        String loginDoUsuarioLogado = authentication.getName();
+
+        model.addAttribute("vendas", repository.vendaPorUsuarioLogado(loginDoUsuarioLogado));
+
+        return "venda/historico";
     }
 }
