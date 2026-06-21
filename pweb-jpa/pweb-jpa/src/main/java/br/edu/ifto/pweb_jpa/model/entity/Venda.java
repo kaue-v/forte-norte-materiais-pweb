@@ -35,6 +35,9 @@
         @JoinColumn(name = "id_pessoa")
         private Pessoa cliente;
 
+        @Enumerated(EnumType.STRING)
+        private FormaPagamento formaPagamento;
+
         public Pessoa getCliente() {
             return cliente;
         }
@@ -65,5 +68,13 @@
 
         public void setItens(List<Item> itens) {
             this.itens = itens;
+        }
+
+        public FormaPagamento getFormaPagamento() {
+            return formaPagamento;
+        }
+
+        public void setFormaPagamento(FormaPagamento formaPagamento) {
+            this.formaPagamento = formaPagamento;
         }
     }

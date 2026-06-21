@@ -141,7 +141,21 @@
                                         th:text="${pessoa.nome}">
                                 </option>
                             </select>
+
                             <small class="form-text text-muted d-block mt-1">Obrigatório para vendas internas no balcão.</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-dark mb-2">
+                                <i class="bi bi-credit-card text-muted me-1"></i> Forma de Pagamento:
+                            </label>
+                            <select name="formaPagamento" class="form-select shadow-sm" required>
+                                <option value="">Selecione...</option>
+                                <option value="PIX">Pix</option>
+                                <option value="CARTAO_CREDITO">Cartão de Crédito</option>
+                                <option value="CARTAO_DEBITO">Cartão de Débito</option>
+                                <option value="BOLETO">Boleto Bancário</option>
+                            </select>
                         </div>
 
                         <!-- Botão de Ação Principal Em destaque -->

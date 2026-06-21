@@ -92,6 +92,7 @@ public class CarrinhoController {
 
     @PostMapping("/finalizar")
     public String finalizar(@RequestParam(required = false) Long clienteId,
+                            @RequestParam FormaPagamento formaPagamento,
                             @ModelAttribute("carrinho") Carrinho carrinho,
                             SessionStatus sessionStatus){
 
@@ -106,6 +107,7 @@ public class CarrinhoController {
 
         Venda venda = new Venda();
         venda.setData(LocalDateTime.now());
+        venda.setFormaPagamento(formaPagamento);
 
         // ADMIN seleciona cliente, USER usa a própria pessoa
         if (clienteId != null){
