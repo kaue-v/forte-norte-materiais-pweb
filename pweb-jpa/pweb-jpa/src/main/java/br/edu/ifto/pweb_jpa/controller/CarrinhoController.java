@@ -1,10 +1,8 @@
 package br.edu.ifto.pweb_jpa.controller;
 
 import br.edu.ifto.pweb_jpa.model.entity.*;
-import br.edu.ifto.pweb_jpa.model.repository.PessoaRepository;
-import br.edu.ifto.pweb_jpa.model.repository.ProdutoRepository;
-import br.edu.ifto.pweb_jpa.model.repository.UsuarioRepository;
-import br.edu.ifto.pweb_jpa.model.repository.VendaRepository;
+import br.edu.ifto.pweb_jpa.model.entity.pessoa.Pessoa;
+import br.edu.ifto.pweb_jpa.model.repository.*;
 import jakarta.servlet.http.HttpSession;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +15,7 @@ import org.springframework.web.bind.support.SessionStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Transactional
 @Controller
@@ -36,6 +35,9 @@ public class CarrinhoController {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
+    @Autowired
+    private EnderecoRepository enderecoRepository;
+
     @ModelAttribute("carrinho")
     public Carrinho initCarrinho(){
         return new Carrinho();
@@ -44,6 +46,17 @@ public class CarrinhoController {
     //exibir carrinho
     @GetMapping
     public String verCarrinho(@ModelAttribute("carrinho") Carrinho carrinho, Model model){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioRepository.usuario(auth.getName());
+        Pessoa pessoa = usuario.getPessoa();
+
+        if (pessoa == null){
+            model.addAttribute("enderecos", List.of());
+            model.addAttribute("carrinho", carrinho);
+            model.addAttribute("pessoas", pessoaRepository.pessoas());
+            return "carrinho/carrinho";
+        }
+        model.addAttribute("enderecos", enderecoRepository.listarPorPessoa(pessoa.getId()));
         model.addAttribute("carrinho", carrinho);
         model.addAttribute("pessoas", pessoaRepository.pessoas());
         return "carrinho/carrinho";
@@ -92,6 +105,7 @@ public class CarrinhoController {
 
     @PostMapping("/finalizar")
     public String finalizar(@RequestParam(required = false) Long clienteId,
+                            @RequestParam(required = false) Long enderecoId,
                             @RequestParam FormaPagamento formaPagamento,
                             @ModelAttribute("carrinho") Carrinho carrinho,
                             SessionStatus sessionStatus){
@@ -114,6 +128,10 @@ public class CarrinhoController {
             venda.setCliente(pessoaRepository.pessoa(clienteId));
         } else {
             venda.setCliente(usuario.getPessoa());
+        }
+
+        if (enderecoId != null){
+            venda.setEnderecoEntrega(enderecoRepository.endereco(enderecoId));
         }
 
         for (Item item : carrinho.getItens()){

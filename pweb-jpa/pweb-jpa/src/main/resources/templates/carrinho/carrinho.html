@@ -158,6 +158,24 @@
                             </select>
                         </div>
 
+                        <!-- Endereço de Entrega - apenas para USER -->
+                        <div sec:authorize="hasRole('USER')" class="mb-4">
+                            <label class="form-label fw-bold text-dark mb-2">
+                                <i class="bi bi-geo-alt text-muted me-1"></i> Endereço de Entrega:
+                            </label>
+                            <select name="enderecoId" class="form-select shadow-sm" required>
+                                <option value="">Selecione...</option>
+                                <option th:each="endereco : ${enderecos}"
+                                        th:value="${endereco.id}"
+                                        th:text="${endereco.rua} + ', ' + ${endereco.numero}">
+                                </option>
+                            </select>
+                            <small class="form-text text-muted d-block mt-1" th:if="${enderecos.isEmpty()}">
+                                Você ainda não tem endereços cadastrados.
+                                <a th:href="@{/endereco/form}">Cadastrar agora</a>
+                            </small>
+                        </div>
+
                         <!-- Botão de Ação Principal Em destaque -->
                         <button type="submit" class="btn btn-success w-100 py-3 fw-bold shadow d-flex align-items-center justify-content-center gap-2" style="font-size: 1.1rem;">
                             <i class="bi bi-shield-check fs-5"></i> Confirmar e Fechar Pedido

@@ -38,6 +38,10 @@
         @Enumerated(EnumType.STRING)
         private FormaPagamento formaPagamento;
 
+        @ManyToOne
+        @JoinColumn(name = "id_endereco")
+        private Endereco enderecoEntrega;
+
         public Pessoa getCliente() {
             return cliente;
         }
@@ -76,5 +80,13 @@
 
         public void setFormaPagamento(FormaPagamento formaPagamento) {
             this.formaPagamento = formaPagamento;
+        }
+
+        public Endereco getEnderecoEntrega() {
+            return enderecoEntrega;
+        }
+
+        public void setEnderecoEntrega(Endereco enderecoEntrega) {
+            this.enderecoEntrega = enderecoEntrega;
         }
     }
